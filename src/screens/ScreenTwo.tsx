@@ -7,8 +7,8 @@
  * @format
  */
 
-import React from 'react';
-import { FlatList, StyleSheet, Text, View, type ListRenderItem } from 'react-native';
+import React, { Fragment } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ComplexButton } from '../components/ComplexButton';
 
 const ITEM_COUNT = 1000;
@@ -30,9 +30,13 @@ function ScreenTwo({ onNavigate }: Props) {
     console.log('ScreenTwo button pressed:', index);
   }, []);
 
-  const renderItem = React.useCallback<ListRenderItem<Item>>(
-    ({ item }) => (
-      <ComplexButton index={item.index} label={item.label} onPress={handlePress} />
+  const renderItem = React.useCallback(
+    ({ item }: { item: any }) => (
+      <ComplexButton
+        index={item.index}
+        label={item.label}
+        onPress={handlePress}
+      />
     ),
     [handlePress],
   );
@@ -48,17 +52,11 @@ function ScreenTwo({ onNavigate }: Props) {
           ← Back to Home
         </Text>
       </View>
-
-      <FlatList
-        data={DATA}
-        renderItem={renderItem}
-        keyExtractor={keyExtractor}
-        initialNumToRender={12}
-        maxToRenderPerBatch={12}
-        windowSize={11}
-        removeClippedSubviews
-        contentContainerStyle={styles.listContent}
-      />
+      <ScrollView>
+        {DATA.map(item => (
+          <Fragment key={keyExtractor(item)}>{renderItem({ item })}</Fragment>
+        ))}
+      </ScrollView>
     </View>
   );
 }

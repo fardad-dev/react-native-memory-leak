@@ -6,11 +6,7 @@
  */
 
 import React from 'react';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { StyleSheet, View } from 'react-native';
 import HomeScreen from './src/screens/HomeScreen';
 import ScreenOne from './src/screens/ScreenOne';
 import ScreenTwo from './src/screens/ScreenTwo';
@@ -27,7 +23,6 @@ function App() {
 }
 
 function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
   // Manual navigation: a piece of state decides which screen is mounted.
   const [screen, setScreen] = React.useState<ScreenName>('home');
 
@@ -38,7 +33,7 @@ function AppContent() {
   const goToTwo = React.useCallback(() => setScreen('two'), []);
 
   return (
-    <View style={[styles.container, { paddingTop: safeAreaInsets.top }]}>
+    <View style={[styles.container]}>
       {screen === 'home' && (
         <HomeScreen onOpenScreenOne={goToOne} onOpenScreenTwo={goToTwo} />
       )}
@@ -51,6 +46,7 @@ function AppContent() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingTop: 50,
   },
 });
 
